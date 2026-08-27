@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Berita Spesial untuk Anda</title>
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0; min-height:100vh; display:flex; justify-content:center; align-items:center;
+  font-family:Arial,Helvetica,sans-serif;
+  background:linear-gradient(135deg,#ffe5ef,#fff6d8);
+  color:#333; overflow-x:hidden;
+}
+.card{
+  width:min(92%,540px); margin:20px; padding:28px 20px 30px;
+  text-align:center; background:rgba(255,255,255,.94);
+  border-radius:28px; box-shadow:0 15px 45px rgba(0,0,0,.16);
+}
+h1{margin:0 0 8px;color:#c2185b;font-size:clamp(26px,7vw,38px)}
+.subtitle{margin:0 0 12px;color:#777}
+.gift{
+  position:relative;width:250px;height:280px;margin:5px auto 0;
+  cursor:pointer; -webkit-tap-highlight-color:transparent;
+}
+.box{
+  position:absolute;left:35px;bottom:25px;width:180px;height:125px;
+  background:#e91e63;border-radius:6px;z-index:2;
+  box-shadow:0 12px 24px rgba(0,0,0,.22);
+}
+.box:after{
+  content:"";position:absolute;left:50%;top:0;transform:translateX(-50%);
+  width:35px;height:100%;background:#ffd54f;
+}
+.lid{
+  position:absolute;left:25px;bottom:147px;width:200px;height:45px;
+  background:#ec407a;border-radius:8px;z-index:5;
+  box-shadow:0 7px 16px rgba(0,0,0,.18);
+  transition:transform 1s cubic-bezier(.2,.8,.2,1);
+}
+.lid:after{
+  content:"";position:absolute;left:50%;top:0;transform:translateX(-50%);
+  width:35px;height:45px;background:#ffd54f;
+}
+.bow{
+  position:absolute;left:85px;bottom:174px;width:80px;height:55px;
+  z-index:6;transition:transform .8s,opacity .5s;
+}
+.bow span{position:absolute;width:45px;height:30px;background:#ffd54f;top:10px}
+.bow .left{left:0;transform:rotate(30deg);border-radius:50% 50% 10% 50%}
+.bow .right{right:0;transform:rotate(-30deg);border-radius:50% 50% 50% 10%}
+.bow .center{left:28px;top:13px;width:25px;height:25px;background:#ffb300;border-radius:50%;z-index:2}
+.inside{
+  position:absolute;left:55px;bottom:48px;width:140px;height:105px;
+  background:#fff;border-radius:16px;z-index:1;
+  opacity:0;transform:translateY(20px) scale(.4);
+  transition:1s cubic-bezier(.2,.8,.2,1);
+  box-shadow:0 6px 20px rgba(0,0,0,.18);
+  padding-top:15px;font-size:50px;
+}
+.open .lid{transform:translateY(-105px) rotate(-8deg)}
+.open .bow{transform:translateY(-115px);opacity:0}
+.open .inside{opacity:1;transform:translateY(-45px) scale(1);z-index:7}
+.hint{font-size:14px;color:#888;margin-top:-14px}
+.message{
+  display:none;
+  margin:22px auto 0;
+  padding:22px 20px;
+  background:#fff3f7;
+  border:1px solid #ffd1df;
+  border-radius:18px;
+  text-align:left;
+  line-height:1.65;
+  animation:appear .8s ease;
+}
+.message.show{display:block}
+.message .salutation{
+  text-align:center;color:#c2185b;font-size:20px;font-weight:bold;
+  margin:0 0 16px;
+}
+.message p{margin:10px 0}
+.details{
+  background:#fff;border-radius:12px;padding:12px 14px;margin:14px 0;
+}
+.actions{margin-top:18px}
+button{
+  border:0;border-radius:30px;padding:13px 21px;margin:5px;
+  font-size:15px;font-weight:bold;cursor:pointer;
+}
+#openBtn{background:#c2185b;color:#fff}
+#shareBtn{display:none;background:#25D366;color:#fff}
+@keyframes appear{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+.confetti{
+  position:fixed;top:-20px;width:9px;height:14px;z-index:100;
+  animation:fall 3.2s linear forwards;
+}
+@keyframes fall{
+  to{transform:translateY(110vh) rotate(720deg);opacity:0}
+}
+</style>
+</head>
+<body>
+
+<div class="card">
+  <h1>🎁 Berita Spesial untuk Anda</h1>
+  <p class="subtitle">Ada pesan penting untuk Anda</p>
+
+  <div class="gift" id="gift" onclick="openGift()">
+    <div class="inside">📢</div>
+    <div class="box"></div>
+    <div class="lid"></div>
+    <div class="bow">
+      <span class="left"></span>
+      <span class="right"></span>
+      <span class="center"></span>
+    </div>
+  </div>
+
+  <div class="hint" id="hint">👆 Ketuk kado untuk membuka</div>
+
+  <!-- PESAN INI BENAR-BENAR TERSEMBUNYI SEBELUM KADO DIBUKA -->
+  <div class="message" id="message">
+    <div class="salutation">
+      Assalamualaikum Warahmatullahi Wabarakatuh
+    </div>
+
+    <p>
+      <b>Kepada seluruh Ketua,</b> dimohon untuk dapat hadir dalam acara
+      <b>Rapat Koordinasi.</b>
+    </p>
+
+    <div class="details">
+      📅 <b>Hari/Tanggal:</b> Sabtu, 5 September 2026<br>
+      ⏰ <b>Pukul:</b> 09.00 WIB<br>
+      📍 <b>Tempat:</b> Sekayu
+    </div>
+
+    <p>
+      Atas perhatian dan kehadirannya kami ucapkan terima kasih.
+    </p>
+  </div>
+
+  <div class="actions">
+    <button id="openBtn" onclick="openGift()">🎁 Buka Kado</button>
+    <button id="shareBtn" onclick="shareWhatsApp()">💚 Bagikan ke WhatsApp</button>
+  </div>
+</div>
+
+<script>
+let opened=false;
+
+function openGift(){
+  if(opened) return;
+  opened=true;
+
+  document.getElementById("gift").classList.add("open");
+  document.getElementById("message").classList.add("show");
+  document.getElementById("hint").textContent="✨ Pesan spesial telah terbuka!";
+  document.getElementById("openBtn").style.display="none";
+  document.getElementById("shareBtn").style.display="inline-block";
+
+  makeConfetti();
+}
+
+function makeConfetti(){
+  for(let i=0;i<80;i++){
+    const c=document.createElement("div");
+    c.className="confetti";
+    c.style.left=Math.random()*100+"vw";
+    c.style.backgroundColor=`hsl(${Math.random()*360},85%,60%)`;
+    c.style.animationDelay=(Math.random()*0.8)+"s";
+    c.style.transform=`rotate(${Math.random()*360}deg)`;
+    document.body.appendChild(c);
+    setTimeout(()=>c.remove(),4000);
+  }
+}
+
+function shareWhatsApp(){
+  const message =
+`🎁 Berita Spesial untuk Anda
+
+Assalamualaikum Warahmatullahi Wabarakatuh
+
+Kepada seluruh Ketua, dimohon untuk dapat hadir dalam acara Rapat Koordinasi.
+
+📅 Hari/Tanggal: Sabtu, 5 September 2026
+⏰ Pukul: 09.00 WIB
+📍 Tempat: Sekayu
+
+Atas perhatian dan kehadirannya kami ucapkan terima kasih.
+
+Silakan buka kado spesialnya:
+${window.location.href}`;
+
+  window.open(
+    "https://wa.me/?text="+encodeURIComponent(message),
+    "_blank"
+  );
+}
+</script>
+
+</body>
+</html>
